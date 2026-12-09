@@ -8,6 +8,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.rafael.proffy.R
 import com.rafael.proffy.databinding.ActivityLoginBinding
+import com.rafael.proffy.ui.forgot.ForgotPasswordActivity
 import com.rafael.proffy.ui.register.RegisterStepOneActivity
 
 class LoginActivity : AppCompatActivity() {
@@ -19,23 +20,37 @@ class LoginActivity : AppCompatActivity() {
 
         binding = ActivityLoginBinding.inflate(layoutInflater)
         val view = binding.root
+
         enableEdgeToEdge()
         setContentView(view)
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            v.setPadding(
+                systemBars.left,
+                systemBars.top,
+                systemBars.right,
+                systemBars.bottom
+            )
             insets
         }
 
-        val buttonRegister = binding.buttonRegister
-
-        buttonRegister.setOnClickListener {
+        binding.buttonRegister.setOnClickListener {
             handleRegister()
+        }
+
+        binding.buttonForgot.setOnClickListener {
+            handleForgotPassword()
         }
     }
 
     private fun handleRegister() {
         val intent = Intent(this, RegisterStepOneActivity::class.java)
+        startActivity(intent)
+    }
+
+    private fun handleForgotPassword() {
+        val intent = Intent(this, ForgotPasswordActivity::class.java)
         startActivity(intent)
     }
 }
